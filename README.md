@@ -108,3 +108,28 @@ BTech Computer Science and Engineering
 
 ### Contact Page
 ![Contact Page](contact.png)
+
+---
+
+## Website Screenshots
+
+### Home Page
+![Home Page](home.png)
+
+### About Page
+![About Page](about.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
+
+### Doctor List
+![Doctor List](doctor-list.png)
+
+### Patient List
+![Patient List](patient-list.png)
+
+### Appointment Booking
+![Appointment Booking](booking.png)
+
+### Contact Page
+![Contact Page](contact.png)
