@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Doctors</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f4f4f4;
+}
+
+nav{
+background:#0b6fa4;
+padding:15px;
+}
+
+nav h2{
+display:inline;
+color:white;
+margin-left:20px;
+}
+
+nav ul{
+float:right;
+list-style:none;
+margin-right:20px;
+}
+
+nav ul li{
+display:inline;
+margin-left:20px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+}
+
+.container{
+width:90%;
+margin:30px auto;
+}
+
+.card{
+
+background:white;
+
+padding:20px;
+
+margin-bottom:20px;
+
+border-radius:10px;
+
+box-shadow:0 0 8px gray;
+
+}
+
+.card h2{
+
+color:#0b6fa4;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+margin:8px 0;
+
+}
+
+.btn{
+
+display:inline-block;
+
+margin-top:15px;
+
+padding:10px 20px;
+
+background:#0b6fa4;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:5px;
+
+}
+
+.btn:hover{
+
+background:#074d72;
+
+}
+
+footer{
+
+background:#0b6fa4;
+
+color:white;
+
+text-align:center;
+
+padding:15px;
+
+margin-top:30px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>MediCare Hospital</h2>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/about/">About</a></li>
+
+<li><a href="/doctors/">Doctors</a></li>
+
+<li><a href="/booking/">Booking</a></li>
+
+<li><a href="/contact/">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<h1 style="margin-bottom:20px;color:#0b6fa4;">Our Doctors</h1>
+
+{% for doctor in doctors %}
+
+<div class="card">
+
+<h2>{{doctor.name}}</h2>
+
+<p><b>Qualification :</b> {{doctor.qualification}}</p>
+
+<p><b>Specialization :</b> {{doctor.specialization}}</p>
+
+<p><b>Experience :</b> {{doctor.experience}} Years</p>
+
+<p><b>Phone :</b> {{doctor.phone}}</p>
+
+<p><b>Email :</b> {{doctor.email}}</p>
+
+<p><b>Available :</b> {{doctor.available_days}}</p>
+
+<p><b>Timing :</b> {{doctor.available_time}}</p>
+
+<p><b>Room :</b> {{doctor.room_number}}</p>
+
+<a href="/booking/" class="btn">
+
+Book Appointment
+
+</a>
+
+</div>
+
+{% empty %}
+
+<h2>No Doctors Available</h2>
+
+{% endfor %}
+
+</div>
+
+<footer>
+
+© 2026 MediCare Hospital
+
+</footer>
+
+</body>
+
+</html>

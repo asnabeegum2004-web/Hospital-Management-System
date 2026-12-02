@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Doctor Form</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#f2f2f2;
+        }
+
+        nav{
+            background:#0b6fa4;
+            padding:15px;
+        }
+
+        nav h2{
+            display:inline;
+            color:white;
+            margin-left:20px;
+        }
+
+        nav ul{
+            float:right;
+            list-style:none;
+            margin-right:20px;
+        }
+
+        nav ul li{
+            display:inline-block;
+            margin-left:20px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-size:18px;
+        }
+
+        nav ul li a:hover{
+            color:yellow;
+        }
+
+        .container{
+            width:50%;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px lightgray;
+        }
+
+        h1{
+            text-align:center;
+            color:#0b6fa4;
+            margin-bottom:25px;
+        }
+
+        form p{
+            margin-bottom:15px;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-bottom:5px;
+        }
+
+        input,
+        select,
+        textarea{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        textarea{
+            height:100px;
+        }
+
+        .buttons{
+            margin-top:20px;
+            display:flex;
+            justify-content:space-between;
+        }
+
+        .save{
+            background:#0b6fa4;
+            color:white;
+            text-decoration:none;
+            border:none;
+            padding:12px 25px;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .save:hover{
+            background:#084c71;
+        }
+
+        .cancel{
+            background:red;
+            color:white;
+            text-decoration:none;
+            padding:12px 25px;
+            border-radius:5px;
+        }
+
+        .cancel:hover{
+            background:darkred;
+        }
+
+        footer{
+            margin-top:40px;
+            background:#0b6fa4;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Hospital Admin Panel</h2>
+
+<ul>
+
+<li><a href="/dashboard/">Dashboard</a></li>
+
+<li><a href="/dashboard/doctors/">Doctors</a></li>
+
+<li><a href="/dashboard/patients/">Patients</a></li>
+
+<li><a href="/dashboard/messages/">Messages</a></li>
+
+<li><a href="/">Home</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+{% if form.instance.id %}
+
+<h1>Edit Doctor</h1>
+
+{% else %}
+
+<h1>Add Doctor</h1>
+
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<div class="buttons">
+
+<button type="submit" class="save">
+
+Save Doctor
+
+</button>
+
+<a href="{% url 'admin_doctor' %}" class="cancel">
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 MediCare Hospital - Doctor Form
+
+</p>
+
+</footer>
+
+</body>
+</html>

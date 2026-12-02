@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Contact Us</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f4f4f4;
+}
+
+nav{
+background:#0b6fa4;
+padding:15px;
+}
+
+nav h2{
+display:inline;
+color:white;
+margin-left:20px;
+}
+
+nav ul{
+float:right;
+list-style:none;
+margin-right:20px;
+}
+
+nav ul li{
+display:inline;
+margin-left:20px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+}
+
+.container{
+
+width:90%;
+margin:40px auto;
+display:flex;
+justify-content:space-between;
+
+}
+
+.left{
+
+width:40%;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+
+}
+
+.right{
+
+width:55%;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+
+}
+
+h1{
+
+color:#0b6fa4;
+margin-bottom:20px;
+
+}
+
+label{
+
+display:block;
+margin-top:15px;
+font-weight:bold;
+
+}
+
+input,textarea{
+
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid gray;
+border-radius:5px;
+
+}
+
+textarea{
+
+height:120px;
+
+}
+
+button{
+
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#0b6fa4;
+color:white;
+border:none;
+font-size:18px;
+border-radius:5px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#084c71;
+
+}
+
+.left p{
+
+margin-top:15px;
+font-size:18px;
+
+}
+
+footer{
+
+margin-top:30px;
+background:#0b6fa4;
+color:white;
+text-align:center;
+padding:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>MediCare Hospital</h2>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/doctors/">Doctors</a></li>
+<li><a href="/booking/">Booking</a></li>
+<li><a href="/contact/">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<div class="left">
+
+<h1>Contact Information</h1>
+
+<p><b>Hospital :</b> MediCare Hospital</p>
+
+<p><b>Phone :</b> +91 9876543210</p>
+
+<p><b>Email :</b> medicare@gmail.com</p>
+
+<p><b>Emergency :</b> 108</p>
+
+<p><b>Address :</b></p>
+
+<p>
+
+MG Road<br>
+
+Kochi<br>
+
+Kerala
+
+</p>
+
+<p>
+
+Working Hours<br>
+
+Monday - Saturday<br>
+
+8:00 AM - 8:00 PM
+
+</p>
+
+</div>
+
+<div class="right">
+
+<h1>Send Message</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 MediCare Hospital
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Messages</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f2f2f2;
+}
+
+nav{
+background:#0b6fa4;
+padding:15px;
+}
+
+nav h2{
+display:inline;
+color:white;
+margin-left:20px;
+}
+
+nav ul{
+float:right;
+list-style:none;
+margin-right:20px;
+}
+
+nav ul li{
+display:inline-block;
+margin-left:20px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+}
+
+.container{
+width:95%;
+margin:30px auto;
+}
+
+h1{
+color:#0b6fa4;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+table th{
+background:#0b6fa4;
+color:white;
+padding:12px;
+}
+
+table td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+tr:hover{
+background:#f9f9f9;
+}
+
+.delete{
+background:red;
+color:white;
+padding:8px 15px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.delete:hover{
+background:darkred;
+}
+
+footer{
+background:#0b6fa4;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Hospital Admin Panel</h2>
+
+<ul>
+
+<li><a href="/dashboard/">Dashboard</a></li>
+
+<li><a href="/dashboard/doctors/">Doctors</a></li>
+
+<li><a href="/dashboard/patients/">Patients</a></li>
+
+<li><a href="/dashboard/messages/">Messages</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<h1>Contact Messages</h1>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Subject</th>
+
+<th>Message</th>
+
+<th>Date</th>
+
+</tr>
+
+{% for message in messages %}
+
+<tr>
+
+<td>{{ message.id }}</td>
+
+<td>{{ message.name }}</td>
+
+<td>{{ message.email }}</td>
+
+<td>{{ message.phone }}</td>
+
+<td>{{ message.subject }}</td>
+
+<td>{{ message.message }}</td>
+
+<td>{{ message.created_at }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="7">
+
+No Messages Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<footer>
+
+© 2026 MediCare Hospital
+
+</footer>
+
+</body>
+
+</html>
